@@ -165,4 +165,60 @@ public class RoomDao {
         }
     }
 
+    // 8. L danh sách phòng moi nhát (giá han 6 phòng)
+    public List<Room> getNewestRooms() {
+        List<Room> list = new ArrayList<>();
+        String query = "SELECT * FROM rooms WHERE status = 'AVAILABLE' ORDER BY created_at DESC LIMIT 6";
+        try {
+            Connection conn = DBConnection.getConnection();
+            PreparedStatement ps = conn.prepareStatement(query);
+            ResultSet rs = ps.executeQuery();
+            while (rs.next()) {
+                list.add(new Room(
+                    rs.getInt("id"),
+                    rs.getString("title"),
+                    rs.getString("description"),
+                    rs.getDouble("price"),
+                    rs.getDouble("area"),
+                    rs.getString("address"),
+                    rs.getString("image_url")
+                ));
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return list;
+    }
+
+    // 9. L danh sách phòng c booking nhièt nhát (giá han 6 phòng)
+    public List<Room> getMostBookedRooms() {
+        List<Room> list = new ArrayList<>();
+        String query = "SELECT r.*, COUNT(b.id) as booking_count " +
+                      "FROM rooms r " +
+                      "LEFT JOIN bookings b ON r.id = b.room_id " +
+                      "WHERE r.status = 'AVAILABLE' " +
+                      "GROUP BY r.id " +
+                      "ORDER BY booking_count DESC, r.created_at DESC " +
+                      "LIMIT 6";
+        try {
+            Connection conn = DBConnection.getConnection();
+            PreparedStatement ps = conn.prepareStatement(query);
+            ResultSet rs = ps.executeQuery();
+            while (rs.next()) {
+                list.add(new Room(
+                    rs.getInt("id"),
+                    rs.getString("title"),
+                    rs.getString("description"),
+                    rs.getDouble("price"),
+                    rs.getDouble("area"),
+                    rs.getString("address"),
+                    rs.getString("image_url")
+                ));
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return list;
+    }
+
 }

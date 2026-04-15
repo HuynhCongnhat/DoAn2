@@ -25,13 +25,13 @@ public class SearchServlet extends HttpServlet {
         RoomDao dao = new RoomDao();
         List<Room> list = dao.searchRooms(txt);
         
-        // 3. Đẩy list kết quả về lại trang index.jsp
-        // Lưu ý: Đặt tên biến là "listRoom" để khớp với vòng lặp <c:forEach> ở index.jsp
+        // 3. Đẩy list kết quả về trang search.jsp
+        // Lưu ý: Đặt tên biến là "listRoom" để khớp với vòng lặp <c:forEach> ở search.jsp
         request.setAttribute("listRoom", list);
         
         // Giữ lại từ khóa ở ô tìm kiếm để người dùng biết mình vừa tìm gì
         request.setAttribute("lastSearch", txt);
         
-        request.getRequestDispatcher("index.jsp").forward(request, response);
+        request.getRequestDispatcher("search.jsp").forward(request, response);
     }
 }

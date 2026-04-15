@@ -50,6 +50,27 @@ public class UserDao {
         } catch (Exception e) { e.printStackTrace(); }
         return null;
     }
+    
+    // 1.1. Kiểm tra người dùng tồn tại theo ID
+    public User checkAccountExistById(int id) {
+        String query = "SELECT * FROM users WHERE id = ?";
+        try {
+            Connection conn = DBConnection.getConnection();
+            PreparedStatement ps = conn.prepareStatement(query);
+            ps.setInt(1, id);
+            ResultSet rs = ps.executeQuery();
+            if (rs.next()) {
+                return new User(
+                    rs.getInt("id"),
+                    rs.getString("username"),
+                    rs.getString("password"),
+                    rs.getString("full_name"),
+                    rs.getString("role")
+                );
+            }
+        } catch (Exception e) { e.printStackTrace(); }
+        return null;
+    }
 
     // 2. Đăng ký tài khoản mới
     public void signup(String user, String pass, String fullname, String phone, String role) {

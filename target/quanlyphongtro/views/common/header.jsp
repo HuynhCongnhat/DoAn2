@@ -33,7 +33,7 @@
                     <a class="nav-link active" href="home">Trang chủ</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="#">Tìm phòng</a>
+                    <a class="nav-link" href="search">Tìm phòng</a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link" href="#">Hướng dẫn</a>
@@ -57,6 +57,7 @@
                             </c:if>
                             <c:if test="${sessionScope.account.role == 'LANDLORD'}">
                                 <li><a class="dropdown-item" href="manage-room">Quản lý phòng</a></li>
+                                <li><a class="dropdown-item" href="manage-booking">Quản lý đặt phòng</a></li>
                             </c:if>
                             <li><a class="dropdown-item" href="change-password">Đổi mật khẩu</a></li>
                             <li><hr class="dropdown-divider"></li>

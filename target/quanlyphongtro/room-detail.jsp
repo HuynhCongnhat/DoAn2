@@ -51,7 +51,7 @@
 
                 <div class="d-grid gap-2">
                     <c:if test="${sessionScope.account != null}">
-                         <a href="#" class="btn btn-success btn-lg"><i class="fa-regular fa-calendar-check"></i> Đặt Phòng Ngay</a>
+                         <a href="booking?roomId=${detail.id}" class="btn btn-success btn-lg"><i class="fa-regular fa-calendar-check"></i> Đặt Phòng Ngay</a>
                     </c:if>
                     
                     <c:if test="${sessionScope.account == null}">

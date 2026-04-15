@@ -18,12 +18,14 @@ public class HomeServlet extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         
-        // 1. Gọi DAO lấy danh sách phòng
+        // 1. Gọi DAO lấy 2 danh sách phòng
         RoomDao dao = new RoomDao();
-        List<Room> list = dao.getAllRooms();
+        List<Room> newestRooms = dao.getNewestRooms(); // Phòng mới nhất
+        List<Room> mostBookedRooms = dao.getMostBookedRooms(); // Phòng được thuê nhiều nhất
         
         // 2. Đẩy dữ liệu sang JSP
-        request.setAttribute("listRoom", list);
+        request.setAttribute("newestRooms", newestRooms);
+        request.setAttribute("mostBookedRooms", mostBookedRooms);
         
         // 3. Chuyển hướng về trang index.jsp để hiển thị
         request.getRequestDispatcher("index.jsp").forward(request, response);
