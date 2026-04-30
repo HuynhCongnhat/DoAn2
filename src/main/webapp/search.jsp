@@ -15,7 +15,7 @@
     </nav>
 
     <div class="row">
-        <!-- Form tìm kiếm nâng cao -->
+        <!-- Form tìm ki m nâng cao -->
         <div class="col-md-4">
             <div class="card shadow-sm mb-4">
                 <div class="card-header bg-primary text-white">
@@ -24,9 +24,9 @@
                 <div class="card-body">
                     <form action="search" method="get">
                         <div class="mb-3">
-                            <label for="keyword" class="form-label">T khóa</label>
+                            <label for="keyword" class="form-label">Từ khóa</label>
                             <input type="text" class="form-control" id="keyword" name="keyword" 
-                                   value="${lastSearch}" placeholder="Nh p tên phòng, du ng, qu n...">
+                                   value="${lastSearch}" placeholder="Nhập tên phòng, đường, qu n...">
                         </div>
                         
                         <div class="mb-3">
@@ -44,13 +44,13 @@
                         <div class="mb-3">
                             <label for="minArea" class="form-label">Diện tích tối thiểu</label>
                             <input type="number" class="form-control" id="minArea" name="minArea" 
-                                   placeholder="m²">
+                                   placeholder="m ">
                         </div>
                         
                         <div class="mb-3">
                             <label for="maxArea" class="form-label">Diện tích tối đa</label>
                             <input type="number" class="form-control" id="maxArea" name="maxArea" 
-                                   placeholder="m²">
+                                   placeholder="m ">
                         </div>
                         
                         <div class="d-grid gap-2">
@@ -91,10 +91,10 @@
                             Không có kết quả nào phù hợp với từ khóa <strong>"${lastSearch}"</strong>.
                         </c:if>
                         <c:if test="${empty lastSearch}">
-                            Hiển thị không có phòng trọ nào.
+                            Hiện tại không có phòng trọ nào.
                         </c:if>
                     </p>
-                    <p>Thay đổi tiêu chí tìm kiếm hoặc quay lại <a href="home">trang chủ</a>.</p>
+                    <p>Thay đổi điều kiện tìm kiếm hoặc quay lại <a href="home">trang chủ</a>.</p>
                 </div>
             </c:if>
 
@@ -107,22 +107,22 @@
                                     <c:when test="${not empty o.image}">
                                         <c:choose>
                                             <c:when test="${fn:startsWith(o.image, 'http')}">
-                                                <img src="${o.image}" class="card-img-top" alt=" Ảnh phòng" style="height:200px;object-fit:cover;">
+                                                <img src="${o.image}" class="card-img-top" alt=" n phòng" style="height:200px;object-fit:cover;">
                                             </c:when>
                                             <c:otherwise>
-                                                <img src="<c:url value='/${o.image}'/>" class="card-img-top" alt=" Ảnh phòng" style="height:200px;object-fit:cover;">
+                                                <img src="<c:url value='/${o.image}'/>" class="card-img-top" alt=" n phòng" style="height:200px;object-fit:cover;">
                                             </c:otherwise>
                                         </c:choose>
                                     </c:when>
                                     <c:otherwise>
-                                        <img src="https://via.placeholder.com/400x250" class="card-img-top" alt=" Ảnh mẫu" style="height: 200px; object-fit: cover;">
+                                        <img src="https://via.placeholder.com/400x250" class="card-img-top" alt=" n m u" style="height: 200px; object-fit: cover;">
                                     </c:otherwise>
                                 </c:choose>
 
                                 <div class="card-body">
                                     <h5 class="card-title text-truncate" title="${o.title}">${o.title}</h5>
                                     <p class="card-text text-danger fw-bold mb-1">
-                                        <fmt:formatNumber value="${o.price}" type="number" groupingUsed="true"/> VND/tháng
+                                        <fmt:formatNumber value="${o.price}" type="number" groupingUsed="true"/> VN D/tháng
                                     </p>
                                     <p class="card-text text-muted small"><i class="fa-solid fa-location-dot"></i> ${o.address}</p>
                                     <p class="card-text">Diện tích: ${o.area} m²</p>

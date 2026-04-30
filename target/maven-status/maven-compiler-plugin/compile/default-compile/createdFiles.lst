@@ -11,6 +11,7 @@ vn\quynhon\phongtro\model\Booking.class
 vn\quynhon\phongtro\controller\ManagerRoomServlet.class
 vn\quynhon\phongtro\controller\RegisterServlet.class
 vn\quynhon\phongtro\controller\UpdateRoomServlet.class
+vn\quynhon\phongtro\config\DBSetup.class
 vn\quynhon\phongtro\model\User.class
 vn\quynhon\phongtro\controller\BookingServlet.class
 vn\quynhon\phongtro\controller\DeleteRoomServlet.class
