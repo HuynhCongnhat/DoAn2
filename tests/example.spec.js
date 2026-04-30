@@ -545,22 +545,17 @@
 
 test('Chủ trọ có thể xóa phòng', async ({ page }) => {
   // 1. Login với landlord
-  await page.goto('http://localhost:8080/login.jsp');
-  await page.fill('input[name="username"]', 'landlord1');
-  await page.fill('input[name="password"]', '123456');
-  await page.click('button:has-text("Đăng nhập")');
-  await page.waitForTimeout(2000);
-  
+  await page.goto('http://localhost:8080/quanlyphongtro/login.jsp');
+  await page.fill('input[name="user"]', 'chutro1');
+  await page.fill('input[name="pass"]', '123456');
+  await page.click('button:has-text("Đăng Nhập")');
   // 2. Vào quản lý phòng
-  await page.goto('http://localhost:8080/manage-room');
+  await page.goto('http://localhost:8080/quanlyphongtro/manage-room');
   await expect(page.locator('h2:has-text("Quản Lý Phòng Trọ Của Bạn")')).toBeVisible();
-  
   // 3. Lấy số lượng phòng trước khi xóa
   const roomsBefore = await page.locator('table tbody tr').count();
-  
   // 4. Click nút xóa phòng đầu tiên
   await page.click('a:has-text("Xóa"):first-child');
-  
   // 5. Xác nhận trong dialog
   await page.on('dialog', async dialog => {
     await dialog.accept();
@@ -570,7 +565,7 @@ test('Chủ trọ có thể xóa phòng', async ({ page }) => {
   await page.waitForTimeout(2000);
   
   // 7. Kiểm tra vẫn ở trang quản lý phòng
-  await expect(page).toHaveURL('http://localhost:8080/manage-room');
+  await expect(page).toHaveURL('http://localhost:8080/quanlyphongtro/manage-room');
   
   // 8. Kiểm tra số lượng phòng giảm đi 1
   const roomsAfter = await page.locator('table tbody tr').count();
@@ -579,14 +574,14 @@ test('Chủ trọ có thể xóa phòng', async ({ page }) => {
 
 test('Hủy xóa phòng', async ({ page }) => {
   // 1. Login với landlord
-  await page.goto('http://localhost:8080/login.jsp');
-  await page.fill('input[name="username"]', 'landlord1');
-  await page.fill('input[name="password"]', '123456');
-  await page.click('button:has-text("Đăng nhập")');
-  await page.waitForTimeout(2000);
+  await page.goto('http://localhost:8080/quanlyphongtro/login.jsp');
+  await page.fill('input[name="user"]', 'chutro1');
+  await page.fill('input[name="pass"]', '123456');
+  await page.click('button:has-text("Đăng Nhập")');
+
   
   // 2. Vào quản lý phòng
-  await page.goto('http://localhost:8080/manage-room');
+  await page.goto('http://localhost:8080/quanlyphongtro/manage-room');
   
   // 3. Lấy số lượng phòng trước khi xóa
   const roomsBefore = await page.locator('table tbody tr').count();
@@ -607,43 +602,43 @@ test('Hủy xóa phòng', async ({ page }) => {
   expect(roomsAfter).toBe(roomsBefore);
 });
 
-test('Người dùng không phải landlord không thể xóa phòng', async ({ page }) => {
+test('Người dùng không phải chutro không thể xóa phòng', async ({ page }) => {
   // 1. Login với renter
-  await page.goto('http://localhost:8080/login.jsp');
-  await page.fill('input[name="username"]', 'renter1');
-  await page.fill('input[name="password"]', '123456');
-  await page.click('button:has-text("Đăng nhập")');
+  await page.goto('http://localhost:8080/quanlyphongtro/login.jsp');
+  await page.fill('input[name="user"]', 'nhat');
+  await page.fill('input[name="pass"]', '123456');
+  await page.click('button:has-text("Đăng Nhập")');
   await page.waitForTimeout(2000);
   
   // 2. Truy cập trực tiếp trang xóa phòng
-  await page.goto('http://localhost:8080/delete-room?id=1');
+  await page.goto('http://localhost:8080/quanlyphongtro/delete-room?id=1');
   
   // 3. Kiểm tra chuyển hướng về trang chủ (hoặc 403)
-  await expect(page).not.toHaveURL('http://localhost:8080/delete-room');
+  await expect(page).not.toHaveURL('http://localhost:8080/quanlyphongtro/delete-room');
   // Có thể chuyển về trang chủ hoặc hiển thị thông báo truy cập bị từ chối
 });
 
 test('Truy cập trang xóa phòng khi chưa đăng nhập', async ({ page }) => {
   // 1. Truy cập trực tiếp trang xóa phòng
-  await page.goto('http://localhost:8080/delete-room?id=1');
+  await page.goto('http://localhost:8080/quanlyphongtro/delete-room?id=1');
   
   // 2. Kiểm tra chuyển hướng về trang đăng nhập
-  await expect(page).toHaveURL('http://localhost:8080/login.jsp');
+  await expect(page).toHaveURL('http://localhost:8080/quanlyphongtro/login.jsp');
 });
 
 test('Xóa phòng không tồn tại', async ({ page }) => {
   // 1. Login với landlord
-  await page.goto('http://localhost:8080/login.jsp');
-  await page.fill('input[name="username"]', 'landlord1');
-  await page.fill('input[name="password"]', '123456');
-  await page.click('button:has-text("Đăng nhập")');
+  await page.goto('http://localhost:8080/quanlyphongtro/login.jsp');
+  await page.fill('input[name="user"]', 'chutro1');
+  await page.fill('input[name="pass"]', '123456');
+  await page.click('button:has-text("Đăng Nhập")');
   await page.waitForTimeout(2000);
   
   // 2. Truy cập trang xóa phòng với ID không tồn tại
-  await page.goto('http://localhost:8080/delete-room?id=99999');
+  await page.goto('http://localhost:8080/quanlyphongtro/delete-room?id=99999');
   
   // 3. Kiểm tra hiển thị thông báo lỗi hoặc chuyển hướng
-  await expect(page).toHaveURL('http://localhost:8080/manage-room');
+  await expect(page).toHaveURL('http://localhost:8080/quanlyphongtro/manage-room');
   // Có thể hiển thị alert hoặc message lỗi
 });
 // //------------------------------------------------------------------
